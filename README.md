@@ -25,20 +25,6 @@ The estimated French hazard rate rose from **0.77% per year in the first year** 
 
 The probabilities are **risk-neutral** estimates. They depend on the assumed recovery and reflect risk and liquidity premia. The event study describes the timing and size of market moves. Anticipation, overlapping announcements and dependence in daily spread changes limit causal interpretation.
 
-## Code and reproducibility
-
-The figures above are results reported in the paper. The standalone `01_prepare_france.py` script covers the initial preparation of French CDS data. It reshapes the six French series into a single table and flags runs of unchanged quotes for review. The script retains flagged observations. The paper applies additional cleaning rules and uses data for all three countries.
-
-The French script uses Python's standard library. To run it, use a local ZIP archive with six CSV files named `FRANCE_CDS_<tenor>Y_USD_*.csv`. Each CSV needs a `Data` column (DD.MM.YYYY) and an `Ultimo` column (spread in basis points).
-
-```bash
-python3 01_prepare_france.py --input /path/to/France_CDS.zip --output data/processed
-```
-
-The script generates `france_cds_long.csv` and `france_cds_quality_summary.csv`. The source market quotes are obtained separately from the data providers.
-
 ## Authors
 
 Leonardo Satoru Alosi, Giordana Abbondanza and Federico Di Marcantonio.
-
-Starting Finance Club Sapienza · Econometrics for Financial Markets, Sapienza University of Rome · Supervised by Prof. Stefano S. Galiani · November 2026.
